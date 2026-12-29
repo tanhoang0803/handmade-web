@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade Web: one page, twelve fixes</title>
+<meta name="description" content="Drag a slider and watch a generic AI-looking page become a specific one, one technique at a time. Copy the CSS from each step.">
+<meta name="theme-color" content="#101513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{display:grid;grid-template-columns:352px 1fr;font-family:system-ui,sans-serif;background:#101513}
+
+/* ---------- the control panel ---------- */
+.panel{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 24px;color:#e6ece8;display:flex;flex-direction:column;gap:20px;font:400 15px/1.5 Archivo,system-ui,sans-serif}
+.panel a{color:inherit;text-underline-offset:3px}
+.panel a:focus-visible,.panel button:focus-visible,.panel input:focus-visible{outline:2px solid #f5b800;outline-offset:3px}
+.brand{font-weight:700;font-size:17px}
+.brand+p{color:#a9b5af;margin-top:4px}
+.count{font-variant-numeric:tabular-nums;color:#a9b5af}
+.panel h2{font-size:27px;line-height:1.1;font-stretch:88%;font-weight:700;text-wrap:balance;margin:2px 0 10px}
+.panel pre{background:#1b2320;padding:14px;border-radius:6px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#d3ddd7;tab-size:2}
+.info{min-height:300px;display:grid;gap:14px;align-content:start}
+input[type=range]{width:100%;accent-color:#f5b800;height:28px;display:block}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.nav button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;background:#2a3531;color:inherit;cursor:pointer;transition:transform .14s ease-out}
+.nav button:last-child{background:#f5b800;color:#10231e}
+.nav button:active{transform:scale(.97)}
+.nav button:disabled{opacity:.4;cursor:default}
+.foot{margin-top:auto;color:#a9b5af;font-size:14px}
+
+/* ---------- step 0: the default ---------- */
+.stage{container-type:inline-size;min-height:100vh;background:#fff;color:#111827;font-family:system-ui,sans-serif;line-height:1.6;overflow:clip}
+:where(.stage a){color:inherit;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 32px;color:#fff;background:#6d3bea}
+.top nav{display:flex;gap:24px;font-size:15px}
+.logo{font-size:20px;font-weight:700}
+.hero{position:relative;background:linear-gradient(135deg,#6d3bea,#3b63f0);color:#fff;text-align:center;padding:80px 32px}
+.pill{display:inline-block;padding:6px 16px;border-radius:99px;background:#ffffff2b;font-size:14px;margin-bottom:24px}
+.hero h1{font-size:52px;line-height:1.2;font-weight:700;max-width:760px;margin:0 auto 24px}
+.sub{font-size:19px;max-width:600px;margin:0 auto 32px}
+.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:16px;font-weight:600;background:#fff;color:#5b2bd6;box-shadow:0 10px 30px #0003}
+.btn.ghost{background:none;color:#fff;border:2px solid #fff;box-shadow:none}
+.wheel{display:none}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:80px 32px;text-align:center;max-width:1100px;margin:auto}
+.facts dt{font-size:40px;font-weight:700;color:#6d3bea;line-height:1.2}
+.facts dd{color:#6b7280}
+.work{padding:80px 32px;background:#f9fafb}
+.work h2{text-align:center;font-size:36px;line-height:1.2;margin-bottom:48px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1100px;margin:auto;padding:0;list-style:none}
+.jobs li{background:#fff;border-radius:16px;padding:32px;box-shadow:0 10px 30px #0001;text-align:center}
+.jobs i{font-style:normal;font-size:32px;display:block;margin-bottom:16px}
+.jobs h3{font-size:20px;margin-bottom:8px}
+.jobs p{color:#6b7280}
+.jobs b{display:block;margin-top:12px}
+.end{padding:32px;text-align:center;color:#6b7280;background:#f9fafb}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.stage:not(.s11) .jobs li,.stage:not(.s11) .facts div{animation:up .8s both}
+
+/* ---------- 3 color from the subject ---------- */
+.s3{--ground:#dde7e1;--ink:#10231e;--soft:#40564e;--enamel:#0a5a48;--cable:#f5b800;background:var(--ground);color:var(--ink)}
+.s3 .top,.s3 .hero{background:var(--enamel);color:#eef5f0}
+.s3 .btn{background:var(--cable);color:var(--ink);box-shadow:0 10px 30px #0003}
+.s3 .btn.ghost{background:none;color:#eef5f0;border-color:#eef5f0;box-shadow:none}
+.s3 .facts dt{color:var(--enamel)}
+.s3 .facts dd,.s3 .jobs p,.s3 .end{color:var(--soft)}
+.s3 .work,.s3 .end{background:var(--ground)}
+.s3 .jobs li{background:#eef4f0}
+
+/* ---------- 4 one family, two widths ---------- */
+.s4{font-family:Archivo,system-ui,sans-serif}
+.s4 .hero h1{font-size:clamp(46px,10.5cqw,136px);line-height:.9;font-stretch:70%;font-weight:800;letter-spacing:-.015em;max-width:9.5em}
+.s4 .facts dt{font-size:24px;font-stretch:80%}
+.s4 .work h2{font-size:clamp(34px,5cqw,60px);line-height:1;font-stretch:75%;font-weight:750}
+.s4 .jobs h3{font-size:21px;font-weight:650}
+
+/* ---------- 5 leave the center ---------- */
+.s5 .hero,.s5 .facts,.s5 .work h2,.s5 .jobs li,.s5 .end{text-align:left}
+.s5 .hero h1,.s5 .sub{margin-left:0}
+.s5 .cta{justify-content:flex-start}
+.s5 .facts,.s5 .jobs{max-width:none;margin:0}
+
+/* ---------- 6 unbox it ---------- */
+.s6 .jobs{grid-template-columns:1fr;gap:0}
+.s6 .jobs li{display:grid;grid-template-columns:auto minmax(11.5em,1fr) 1.6fr auto;gap:8px 24px;align-items:baseline;background:none;box-shadow:none;border-radius:0;padding:20px 0;border-top:1px solid #10231e38}
+.s6 .jobs i{font-size:18px;margin:0}
+.s6 .jobs h3,.s6 .jobs b{margin:0}
+
+/* ---------- 7 uneven rhythm ---------- */
+.s7 .top{padding-block:24px}
+.s7 .hero{padding-block:clamp(48px,9cqw,120px) 40px}
+.s7 .sub{margin-bottom:24px}
+.s7 .facts{padding-block:24px;gap:24px}
+.s7 .work{padding-block:clamp(72px,12cqw,150px) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px}
+.s7 .jobs [data-until]+[data-from]{border-top:0;padding-top:6px}
+
+/* ---------- 8 one signature ---------- */
+.s8 .top{position:relative;z-index:1;background:none}
+.s8 .hero{overflow:clip;margin-top:-80px;padding-top:calc(80px + clamp(32px,5cqw,72px))}
+.s8 .hero h1{max-width:4.7em}
+.s8 .wheel{display:block;position:absolute;width:72cqw;right:-23cqw;top:max(5cqw,56px);color:#eef5f0}
+.s8 .lead{position:relative}
+.s8 .sub{max-width:min(25em,44cqw)}
+
+/* ---------- 9 shape follows role ---------- */
+.s9 .btn{border-radius:6px;box-shadow:inset 0 1px #fff7,0 1px 2px #0005}
+.s9 .btn.ghost{box-shadow:none;border-width:1px}
+.s9 .pill{border-radius:4px}
+
+/* ---------- 10 small type details ---------- */
+.s10 .jobs b,.s10 .facts dt{font-variant-numeric:tabular-nums}
+.s10 .jobs b{min-width:5.2em;text-align:right;font-weight:650}
+.s10 h1,.s10 h2{text-wrap:balance}
+.s10 p{text-wrap:pretty}
+.s10 .btn{padding-bottom:1px}
+.s10 ::selection{background:var(--cable);color:var(--ink)}
+
+/* ---------- 11 motion that answers ---------- */
+.s11 .btn{transition:transform .14s ease-out}
+.s11 .btn:active{transform:scale(.97)}
+.s11 .wheel g{transform-origin:200px 200px;transform:rotate(var(--turn,0deg))}
+@media (hover:hover){.s11 .jobs li{transition:background-color .12s}.s11 .jobs li:hover{background:#10231e0d}}
+
+/* ---------- 12 take things off ---------- */
+.s12 .jobs li{grid-template-columns:minmax(11.5em,1fr) 1.6fr auto}
+
+.stage a:focus-visible{outline:3px solid #f5b800;outline-offset:3px}
+@container (max-width:640px){
+  .facts,.jobs{grid-template-columns:1fr}
+  .hero h1{font-size:38px}
+  .top nav{display:none}
+  .s7 .work{grid-template-columns:1fr}
+  .s6 .jobs li{grid-template-columns:auto 1fr auto}
+  .s6 .jobs p{grid-column:1/-1}
+  .s6 .jobs b{grid-row:1;grid-column:3}
+  .s12 .jobs li{grid-template-columns:1fr auto}
+  .s12 .jobs b{grid-column:2}
+  .s8 .wheel{width:min(76cqw,300px);right:max(-44cqw,-174px);top:1cqw}
+  .s7 .work h2{margin-bottom:0}
+  .s8 .sub{max-width:none}
+}
+@media (max-width:860px){
+  body{display:block}
+  .panel{height:auto;max-height:46vh;top:auto;bottom:0;position:sticky;z-index:2;padding:12px 16px 14px;gap:8px;background:#101513}
+  .stage{min-height:0}
+  body{display:flex;flex-direction:column-reverse}
+  .panel .intro,.panel pre,.foot{display:none}
+  .info{min-height:0;gap:4px}
+  .panel h2{font-size:21px;margin:0 0 4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside class="panel" aria-label="Technique controls">
+  <div class="intro">
+    <p class="brand">Handmade Web</p>
+    <p>One page, twelve fixes. Drag to apply them in order.</p>
+  </div>
+  <div>
+    <input id="range" type="range" min="0" max="12" value="0" step="1" aria-label="Techniques applied">
+    <div class="nav"><button id="prev" type="button">Back</button><button id="next" type="button">Apply next fix</button></div>
+  </div>
+  <div class="info" aria-live="polite">
+    <div><p class="count" id="count"></p><h2 id="title"></h2><p id="why"></p></div>
+    <pre id="code"></pre>
+  </div>
+  <p class="foot">The bicycle shop is fictional. <a href="https://github.com/tanhoang0803/handmade-web">Read all 24 techniques on GitHub</a></p>
+</aside>
+
+<main class="stage" id="stage">
+  <header class="top">
+    <span class="logo"><span data-until="1">CycleFlow</span><span data-from="1">Bánh Xe Workshop</span></span>
+    <nav aria-label="Example site">
+      <a href="#work" data-until="1">Features</a><a href="#work" data-until="1">Solutions</a><a href="#work" data-until="1">Pricing</a>
+      <a href="#work" data-from="1">Prices</a><a href="#facts" data-from="1">Hours</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <svg class="wheel" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><g id="spokes"></g></svg>
+    <div class="lead">
+      <p class="pill" data-until="12">✨ Introducing AI-Powered Diagnostics</p>
+      <h1><span data-until="1">Unlock the Future of Cycling</span><span data-from="1">Bring it in squeaking. Ride it home by six.</span></h1>
+      <p class="sub"><span data-until="1">Transform your riding experience with our seamless, cutting-edge solutions designed to elevate every journey.</span><span data-from="1">Leave your bicycle before ten and most repairs are done the same day. We call you before we replace anything.</span></p>
+      <div class="cta">
+        <a class="btn" href="#work"><span data-until="1">Get Started →</span><span data-from="1">Book a repair</span></a>
+        <a class="btn ghost" href="#work" data-until="12">Learn More</a>
+      </div>
+    </div>
+  </section>
+  <dl class="facts" id="facts">
+    <div data-until="2"><dt>10K+</dt><dd>Happy Riders</dd></div>
+    <div data-until="2"><dt>99.9%</dt><dd>Satisfaction Rate</dd></div>
+    <div data-until="2"><dt>24/7</dt><dd>Expert Support</dd></div>
+    <div data-from="2"><dt>Tue to Sun, 7:30–18:00</dt><dd>Closed Mondays for wheel building</dd></div>
+    <div data-from="2"><dt>Two stands, one mechanic</dt><dd>So we take eight bicycles a day</dd></div>
+    <div data-from="2"><dt>90 days on every repair</dt><dd>If it squeaks again, it’s free</dd></div>
+  </dl>
+  <section class="work" id="work">
+    <h2><span data-until="1">Why Choose Us</span><span data-from="1">What it costs</span></h2>
+    <ul class="jobs">
+      <li data-until="2"><i>🚀</i><h3>Lightning Fast</h3><p>Experience blazing-fast service that keeps you moving forward.</p></li>
+      <li data-until="2"><i>🔒</i><h3>Safe &amp; Secure</h3><p>Your ride is protected with industry-leading security.</p></li>
+      <li data-until="2"><i>💡</i><h3>Smart Solutions</h3><p>Innovative technology tailored to your unique needs.</p></li>
+      <li data-from="2"><i data-until="12">🔧</i><h3>Puncture</h3><p>Patch or new tube, while you wait</p><b>40.000 ₫</b></li>
+      <li data-from="2"><i data-until="12">⚙️</i><h3>Gear tuning</h3><p>Cable, hanger and limit screws</p><b>120.000 ₫</b></li>
+      <li data-from="2"><i data-until="12">🛑</i><h3>Brake service</h3><p>New pads, trued rotor, fresh cable</p><b>180.000 ₫</b></li>
+      <li data-from="2"><i data-until="12">🎯</i><h3>Wheel truing</h3><p>To within half a millimeter</p><b>150.000 ₫</b></li>
+      <li data-from="2"><i data-until="12">🛠️</i><h3>Full strip and rebuild</h3><p>Every bearing out, cleaned and regreased</p><b>950.000 ₫</b></li>
+    </ul>
+  </section>
+  <footer class="end"><span data-until="1">© CycleFlow. Empowering riders everywhere.</span><span data-from="1">Parts are extra, and we show you the old ones.</span></footer>
+</main>
+
+<script>
+const steps = [
+  ["The default", "Purple gradient, centered everything, three cards, invented numbers. Nothing here is broken. It just belongs to nobody.", "/* Swap the logo and this page\n   could sell anything. */"],
+  ["Say what happens", "Replace the promise with the thing itself. If a competitor could paste your headline onto their site, it isn’t finished.", "- Unlock the Future of Cycling\n+ Bring it in squeaking.\n+ Ride it home by six."],
+  ["Use facts you can defend", "Round numbers with a plus sign read as invented. Hours, prices and limits are more convincing, and visitors actually need them.", "- 10K+ Happy Riders\n+ Two stands, one mechanic\n+ So we take eight bicycles a day"],
+  ["Take color from the subject", "Bicycle enamel, primer grey and a yellow brake cable. Two calm colors set the mood, and one accent marks the action.", "--ground: #dde7e1; /* primer */\n--enamel: #0a5a48; /* frame  */\n--cable:  #f5b800; /* action */"],
+  ["One family, two widths", "Contrast comes from width and size, so you don’t need a second font. Make the headline far bigger than feels safe.", "h1 {\n  font: 800 10.5cqw/.9 Archivo;\n  font-stretch: 70%;\n}"],
+  ["Leave the center", "Centered text gives every line a new starting point. One strong left edge makes the page look decided.", ".hero { text-align: left; }\nh1 { max-width: 9.5em; }"],
+  ["Unbox it", "Boxes say that things are separate. Prices are a list, so let them be one. Hairlines do the work of five shadows.", "li {\n  display: grid;\n  border-top: 1px solid #10231e38;\n  background: none;\n}"],
+  ["Make the rhythm uneven", "Equal padding everywhere means nothing is related. Pull connected things together, then leave a big gap before a new subject.", ".facts { padding-block: 24px; }\n.work  { padding-block:\n  clamp(72px, 12cqw, 150px) 56px; }"],
+  ["Give it one signature", "A 36-spoke wheel, laced the way a real one is and cropped by the page. One memorable thing beats six decorated ones.", "for (let i = 0; i < 36; i++) {\n  const hub = i * 10;\n  const rim = hub +\n    (i % 2 ? 62 : -62);\n}"],
+  ["Let shape follow role", "One radius on everything is a default. A button is small and pressable, so it gets a tight corner and a thin lit edge.", ".btn {\n  border-radius: 6px;\n  box-shadow: inset 0 1px #fff7,\n    0 1px 2px #0005;\n}"],
+  ["Finish the type", "Line up the digits, balance the headline, stop lone words at the end of a paragraph. Few people notice. Everyone feels it.", ".price { font-variant-numeric:\n  tabular-nums; }\nh1 { text-wrap: balance; }\np  { text-wrap: pretty; }"],
+  ["Move only in reply", "The fade-up on load is gone. Now the button gives when pressed, and the wheel turns when you scroll. Try both.", ".btn:active { transform: scale(.97); }\n.wheel { transform:\n  rotate(var(--turn)); }"],
+  ["Take things off", "The badge, the second button and the emoji were never doing a job. Removing them is the cheapest upgrade on this list.", "- ✨ Introducing AI-Powered…\n- Learn More\n- 🔧 ⚙️ 🛑 🎯 🛠️"]
+];
+const $ = id => document.getElementById(id);
+const stage = $("stage"), range = $("range");
+
+// A 36-spoke wheel: each spoke leaves the hub at a tangent, alternating direction.
+const pt = (r, deg) => { const a = deg * Math.PI / 180; return (200 + r * Math.cos(a)).toFixed(1) + " " + (200 + r * Math.sin(a)).toFixed(1); };
+let d = "";
+for (let i = 0; i < 36; i++) d += `M${pt(17, i * 10)}L${pt(168, i * 10 + (i % 2 ? 62 : -62))}`;
+$("spokes").innerHTML = `<circle cx="200" cy="200" r="188" stroke="#f5b800" stroke-width="11"/><circle cx="200" cy="200" r="173" stroke-width="7"/><path d="${d}" stroke-width=".9"/><circle cx="200" cy="200" r="17" stroke-width="5"/><path d="M${pt(170, 90)}L${pt(150, 90)}" stroke-width="4"/>`;
+
+function show(n) {
+  n = Math.max(0, Math.min(12, n || 0));
+  stage.className = "stage " + Array.from({ length: n }, (_, i) => "s" + (i + 1)).join(" ");
+  document.querySelectorAll("[data-from]").forEach(e => e.hidden = n < +e.dataset.from);
+  document.querySelectorAll("[data-until]").forEach(e => e.hidden = n >= +e.dataset.until);
+  range.value = n;
+  range.setAttribute("aria-valuetext", steps[n][0]);
+  $("count").textContent = n ? `Fix ${n} of 12` : "Before";
+  $("title").textContent = steps[n][0];
+  $("why").textContent = steps[n][1];
+  $("code").textContent = steps[n][2];
+  $("prev").disabled = n === 0;
+  $("next").textContent = n === 12 ? "Start over" : "Apply next fix";
+  history.replaceState(null, "", n ? "#" + n : location.pathname);
+}
+range.oninput = () => show(+range.value);
+$("prev").onclick = () => show(+range.value - 1);
+$("next").onclick = () => show(+range.value === 12 ? 0 : +range.value + 1);
+stage.addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); document.querySelector(a.hash).scrollIntoView({ block: "start" }); } });
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  addEventListener("scroll", () => stage.style.setProperty("--turn", scrollY / 6 + "deg"), { passive: true });
+show(parseInt(location.hash.slice(1), 10));
+</script>
+</body>
+</html>
