@@ -102,9 +102,9 @@ input[type=range]{width:100%;accent-color:#f5b800;height:28px;display:block}
 .s8 .top{position:relative;z-index:1;background:none}
 .s8 .hero{overflow:clip;margin-top:-80px;padding-top:calc(80px + clamp(32px,5cqw,72px))}
 .s8 .hero h1{max-width:4.7em}
-.s8 .wheel{display:block;position:absolute;width:72cqw;right:-23cqw;top:5cqw;color:#eef5f0}
+.s8 .wheel{display:block;position:absolute;width:72cqw;right:-23cqw;top:max(5cqw,56px);color:#eef5f0}
 .s8 .lead{position:relative}
-.s8 .sub{max-width:25em}
+.s8 .sub{max-width:min(25em,44cqw)}
 
 /* ---------- 9 shape follows role ---------- */
 .s9 .btn{border-radius:6px;box-shadow:inset 0 1px #fff7,0 1px 2px #0005}
@@ -139,8 +139,9 @@ input[type=range]{width:100%;accent-color:#f5b800;height:28px;display:block}
   .s6 .jobs b{grid-row:1;grid-column:3}
   .s12 .jobs li{grid-template-columns:1fr auto}
   .s12 .jobs b{grid-column:2}
-  .s8 .wheel{width:76cqw;right:-44cqw;top:1cqw}
+  .s8 .wheel{width:min(76cqw,300px);right:max(-44cqw,-174px);top:1cqw}
   .s7 .work h2{margin-bottom:0}
+  .s8 .sub{max-width:none}
 }
 @media (max-width:860px){
   body{display:block}
